@@ -1,0 +1,45 @@
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+/* 親要素 */
+.cards {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+/* 子要素　aタグ */
+.card {
+  min-width: 0;
+  /* Flexboxの子要素が、中身のテキスト量に引っ張られて不自然に広がるのを防ぐための重要なテクニックです。 */
+  min-height: 200px;
+  padding: 30px;
+  flex-shrink: 1;
+  flex-grow: 1;
+  flex-basis: 0;
+  transition: flex-grow 0.3s;
+  /* これがアニメーションのキモです。後述する「hover時の変化」を0.5秒かけて滑らかに動かします。 */
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  flex-grow: 2;
+}
+
+.card__image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
